@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bus Seat Reservation System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <header>
+      <h1>🚌 Bus Seat Reservation System</h1>
+    </header>
+
+    <!-- Step 1: Journey Details -->
+    <section id="journeySection" class="section active">
+      <div class="section-content">
+        <h2>Journey Details</h2>
+        <form id="journeyForm">
+          <div class="form-group">
+            <label for="fromCity">From City</label>
+            <select id="fromCity" required>
+              <option value="">Select departure city</option>
+              <option value="Delhi">Delhi</option>
+              <option value="Mumbai">Mumbai</option>
+              <option value="Bangalore">Bangalore</option>
+              <option value="Chennai">Chennai</option>
+              <option value="Kolkata">Kolkata</option>
+              <option value="Hyderabad">Hyderabad</option>
+              <option value="Pune">Pune</option>
+              <option value="Ahmedabad">Ahmedabad</option>
+              <option value="Jaipur">Jaipur</option>
+              <option value="Lucknow">Lucknow</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="toCity">To City</label>
+            <select id="toCity" required>
+              <option value="">Select destination city</option>
+              <option value="Delhi">Delhi</option>
+              <option value="Mumbai">Mumbai</option>
+              <option value="Bangalore">Bangalore</option>
+              <option value="Chennai">Chennai</option>
+              <option value="Kolkata">Kolkata</option>
+              <option value="Hyderabad">Hyderabad</option>
+              <option value="Pune">Pune</option>
+              <option value="Ahmedabad">Ahmedabad</option>
+              <option value="Jaipur">Jaipur</option>
+              <option value="Lucknow">Lucknow</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="journeyDate">Date of Journey</label>
+            <input type="date" id="journeyDate" required />
+          </div>
+          <button type="submit" class="btn btn-primary">Continue to Seat Selection</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Step 2: Seat Selection -->
+    <section id="seatSection" class="section hidden">
+      <div class="section-content">
+        <div class="journey-summary">
+          <p><strong id="journeyDisplay"></strong></p>
+          <button type="button" class="btn btn-small" id="changeJourneyBtn">Change Journey</button>
+        </div>
+
+        <h2>Select Your Seats</h2>
+        <p class="seat-legend">
+          <span class="legend-item">
+            <span class="seat available"></span> Available (₹250)
+          </span>
+          <span class="legend-item">
+            <span class="seat premium"></span> Premium (₹300)
+          </span>
+          <span class="legend-item">
+            <span class="seat booked"></span> Reserved
+          </span>
+        </p>
+
+        <div class="bus-container">
+          <div class="bus-screen">Bus Entrance ⇨</div>
+          <div id="seatGrid" class="seat-grid"></div>
+        </div>
+
+        <div class="selection-summary">
+          <p>Selected Seats: <strong id="selectedSeatsDisplay">None</strong></p>
+          <p>Total Passengers: <strong id="passengerCount">0</strong></p>
+          <p>Total Price: <strong>₹<span id="totalPriceDisplay">0</span></strong></p>
+          <div class="actions">
+            <button type="button" class="btn btn-secondary" id="clearSeatsBtn">Clear Selection</button>
+            <button type="button" class="btn btn-primary" id="proceedToBookingBtn" disabled>Proceed to Booking</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 3: Booking & Payment -->
+    <section id="bookingSection" class="section hidden">
+      <div class="section-content">
+        <h2>Complete Your Booking</h2>
+        
+        <form id="bookingForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="passengerName">Full Name</label>
+              <input type="text" id="passengerName" required placeholder="Enter full name" />
+            </div>
+            <div class="form-group">
+              <label for="passengerPhone">Phone Number</label>
+              <input type="tel" id="passengerPhone" required placeholder="Enter 10-digit phone number" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="passengerEmail">Email Address</label>
+            <input type="email" id="passengerEmail" required placeholder="Enter email" />
+          </div>
+
+          <div class="booking-summary">
+            <h3>Booking Summary</h3>
+            <p>Journey: <strong id="bookingSummaryJourney"></strong></p>
+            <p>Seats: <strong id="bookingSummarySeats"></strong></p>
+            <p>Number of Passengers: <strong id="bookingSummaryCount"></strong></p>
+            <p>Base Total: <strong>₹<span id="bookingSummaryPrice">0</span></strong></p>
+          </div>
+
+          <div class="payment-section">
+            <h3>Payment Details</h3>
+            
+            <div class="form-group">
+              <label for="paymentMethod">Payment Method</label>
+              <select id="paymentMethod" required>
+                <option value="">Select payment method</option>
+                <option value="UPI">UPI</option>
+                <option value="Card">Debit/Credit Card</option>
+                <option value="NetBanking">Net Banking</option>
+                <option value="Cash">Cash at Counter</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="promoCode">Promo Code (Optional)</label>
+              <input type="text" id="promoCode" placeholder="Enter promo code - SAVE10 for 10% off" />
+              <small>Promo codes: SAVE10 (10% discount)</small>
+            </div>
+
+            <div class="price-breakdown">
+              <div class="price-row">
+                <span>Subtotal:</span>
+                <span>₹<span id="subtotal">0</span></span>
+              </div>
+              <div class="price-row">
+                <span>Discount:</span>
+                <span class="discount">-₹<span id="discountAmount">0</span></span>
+              </div>
+              <div class="price-row total">
+                <span>Total Due:</span>
+                <span>₹<span id="totalDue">0</span></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="paymentAmount">Payment Amount (₹)</label>
+              <input type="number" id="paymentAmount" required min="0" step="0.01" placeholder="Enter payment amount" />
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn btn-secondary" id="backToSeatsBtn">Back to Seats</button>
+            <button type="submit" class="btn btn-primary">Complete Booking & Payment</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Step 4: Confirmation -->
+    <section id="confirmationSection" class="section hidden">
+      <div class="section-content">
+        <div class="confirmation-card">
+          <div class="success-icon">✓</div>
+          <h2>Booking Confirmed!</h2>
+          
+          <div class="confirmation-details">
+            <div class="detail-group">
+              <h3>Journey Details</h3>
+              <p><strong>Route:</strong> <span id="confirmJourney"></span></p>
+              <p><strong>Date:</strong> <span id="confirmDate"></span></p>
+            </div>
+
+            <div class="detail-group">
+              <h3>Passenger Details</h3>
+              <p><strong>Name:</strong> <span id="confirmName"></span></p>
+              <p><strong>Phone:</strong> <span id="confirmPhone"></span></p>
+              <p><strong>Email:</strong> <span id="confirmEmail"></span></p>
+            </div>
+
+            <div class="detail-group">
+              <h3>Booking Details</h3>
+              <p><strong>Seat Numbers:</strong> <span id="confirmSeats"></span></p>
+              <p><strong>Passengers:</strong> <span id="confirmPassengers"></span></p>
+            </div>
+
+            <div class="detail-group">
+              <h3>Payment Details</h3>
+              <p><strong>Payment Method:</strong> <span id="confirmMethod"></span></p>
+              <p><strong>Subtotal:</strong> ₹<span id="confirmSubtotal"></span></p>
+              <p><strong>Discount Applied:</strong> ₹<span id="confirmDiscount"></span></p>
+              <p><strong class="highlight">Total Paid:</strong> ₹<span id="confirmTotalPaid"></span></p>
+              <p><strong>Booking Reference:</strong> <span id="confirmBookingRef"></span></p>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn btn-secondary" id="printReceiptBtn">Print Receipt</button>
+            <button type="button" class="btn btn-primary" id="newBookingBtn">Make New Booking</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bookings List (Sidebar) -->
+    <section class="bookings-sidebar">
+      <h3>📋 Recent Bookings</h3>
+      <div id="bookingsList" class="bookings-list"></div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+>
